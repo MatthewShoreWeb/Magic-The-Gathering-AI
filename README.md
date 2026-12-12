@@ -1,6 +1,6 @@
 # Magic: The Gathering AI
 
-I have been playing a lot of Magic: The Gathering recently and using AI to help come up with deck ideas. I thought it would be a fun project to build a small RAG app so I can easily upload deck data from various sources for an LLM to analyse.
+I have been playing a lot of Magic The Gathering recently and have been using AI to help come up with deck ideas. I thought it would be a fun project to build a small RAG app so I can easily upload deck data from various sources for an LLM to analyse.
 
 ## Tech Stack
 
