@@ -1,8 +1,15 @@
-import { useState } from 'react'
+import { useRef } from 'react'
 
 import './App.css'
 
 function App() {
+  const textArea = useRef<HTMLTextAreaElement | null>(null)
+
+  function submitPrompt(prompt: String) {
+    if (prompt === '') return;
+
+
+  }
 
 
   return (
@@ -12,9 +19,14 @@ function App() {
       </header>
       <main>
         <div id='prompt'>
-          <p>Enter a prompt</p>
-          <textarea></textarea>
-          <button>Submit</button>
+          <p>How would you like to build your deck?</p>
+          <textarea ref={textArea}></textarea>
+          <div>
+          <button>Upload document</button>
+          <button onClick={() => {
+            submitPrompt(textArea.current?.value ?? '');
+          }}>Submit</button>
+          </div>
         </div>
       </main>
     </div>

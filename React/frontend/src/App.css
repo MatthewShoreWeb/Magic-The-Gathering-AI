@@ -168,6 +168,7 @@ button {
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(201, 162, 75, 0.25);
   transition: transform 0.12s ease, filter 0.15s ease;
+  margin-left: 5px;
 }
 
 button:hover {
