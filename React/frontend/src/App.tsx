@@ -1,14 +1,37 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
 import './App.css'
 
+const nodeEndpoint = 'http://localhost:3000';
+
 function App() {
-  const textArea = useRef<HTMLTextAreaElement | null>(null)
+  const textArea = useRef<HTMLTextAreaElement | null>(null);
+  const [response, updateResponse] = useState('');
 
-  function submitPrompt(prompt: String) {
-    if (prompt === '') return;
+  async function submitPrompt(prompt: string): Promise<string | undefined> {
+    const trimmed = prompt.trim();
+    if (!trimmed) return;
 
+    try {
+      const response = await fetch(`${nodeEndpoint}/deck-advice`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt: trimmed }),
+      });
 
+      const data = await response.json();
+      updateResponse(data.advice);
+
+      if (!response.ok) {
+        throw new Error(data.error || `Request failed with status ${response.status}`);
+      }
+
+      return data.advice;
+    } catch (error) {
+      console.error('Failed to get deck advice:', error);
+    }
   }
 
 
@@ -22,11 +45,15 @@ function App() {
           <p>How would you like to build your deck?</p>
           <textarea ref={textArea}></textarea>
           <div>
-          <button>Upload document</button>
-          <button onClick={() => {
-            submitPrompt(textArea.current?.value ?? '');
-          }}>Submit</button>
+            <button>Upload document</button>
+            <button onClick={() => {
+              submitPrompt(textArea.current?.value ?? '');
+            }}>Submit</button>
           </div>
+        </div>
+        <div id='prompt'>
+          <p>Response</p>
+          <p>{response}</p>
         </div>
       </main>
     </div>

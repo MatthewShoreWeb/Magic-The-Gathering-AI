@@ -1,16 +1,39 @@
-const express = require('express');
-const app = express()
-const port = 3000
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import { GoogleGenAI } from '@google/genai';
 
-app.get('/deck-advice', (req, res) => {
-  if (!req?.query?.prompt) return;
+const app = express();
+const port = 3000;
 
-  const prompt = req.query.prompt;
+app.use(cors({ origin: 'http://localhost:5173' }));
+app.use(express.json());
 
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-  
+app.post('/deck-advice', async (req, res) => {
+  const rawPrompt = req.body?.prompt;
+  const prompt = typeof rawPrompt === 'string' ? rawPrompt.trim() : '';
 
-})
+  if (!prompt) {
+    return res.status(400).json({ error: 'Missing prompt' });
+  }
+
+  try {
+    const response = await ai.models.generateContent({
+      model: 'gemini-4-hydrogen',
+      contents: prompt,
+      config: {
+        systemInstruction: 'You are a Magic: The Gathering deck-building assistant.',
+      },
+    });
+
+    res.json({ advice: response.text ?? '' });
+  } catch (err) {
+    console.error('Gemini API error:', err);
+    res.status(500).json({ error: 'Server error calling LLM' });
+  }
+});
 
 app.listen(port, () => {
   console.log(`Server running on port: ${port}`)

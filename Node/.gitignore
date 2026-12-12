@@ -1,0 +1,7 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keeps your API key out of Git)
+.env
+.env.*
+!.env.example
