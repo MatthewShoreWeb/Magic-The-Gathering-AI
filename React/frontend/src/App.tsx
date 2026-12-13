@@ -34,6 +34,10 @@ function App() {
     }
   }
 
+  function uploadDocument() {
+
+  }
+
 
   return (
     <div id='app'>
@@ -45,7 +49,7 @@ function App() {
           <p>How would you like to build your deck?</p>
           <textarea ref={textArea}></textarea>
           <div>
-            <button>Upload document</button>
+            <button onClick={uploadDocument}>Upload document</button>
             <button onClick={() => {
               submitPrompt(textArea.current?.value ?? '');
             }}>Submit</button>
