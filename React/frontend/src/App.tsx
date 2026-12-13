@@ -34,10 +34,10 @@ function App() {
     }
   }
 
-  function uploadDocument() {
-
+  const handleFileUpload = async(event: any) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
   }
-
 
   return (
     <div id='app'>
@@ -49,7 +49,7 @@ function App() {
           <p>How would you like to build your deck?</p>
           <textarea ref={textArea}></textarea>
           <div>
-            <button onClick={uploadDocument}>Upload document</button>
+            <input type="file" onChange={handleFileUpload} />
             <button onClick={() => {
               submitPrompt(textArea.current?.value ?? '');
             }}>Submit</button>

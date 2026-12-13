@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import multer from "multer";
 import cors from 'cors';
 import { GoogleGenAI } from '@google/genai';
 
@@ -10,6 +11,10 @@ app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+app.post('/upload-file', (req, res) => {
+
+});
 
 app.post('/deck-advice', async (req, res) => {
   const rawPrompt = req.body?.prompt;
