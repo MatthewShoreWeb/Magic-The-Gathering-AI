@@ -38,12 +38,12 @@ function App() {
     const file = event.target.files?.[0];
     if (!file) return;
   }
-
+ 
   return (
     <div id='app'>
       <header>
         <h1>Magic The Gathering Deck Builder</h1>
-      </header>
+      </header> 
       <main>
         <div id='prompt'>
           <p>How would you like to build your deck?</p>
